@@ -1,5 +1,5 @@
 // Service worker: giúp app cài được và mở nhanh. Dữ liệu (Supabase) không bao giờ bị lưu lại ở đây.
-const VER = 'koc-v16';
+const VER = 'koc-v17';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
