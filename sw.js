@@ -1,5 +1,5 @@
 // Service worker: giúp app cài được và mở nhanh. Dữ liệu (Supabase) không bao giờ bị lưu lại ở đây.
-const VER = 'koc-v18';
+const VER = 'koc-v19';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -26,8 +26,10 @@ self.addEventListener('fetch', e => {
 
   if (u.origin === location.origin) {
     // File của app: ưu tiên bản mới nhất từ mạng, mất mạng thì dùng bản đã lưu
+    // 'no-cache': luôn hỏi lại máy chủ, vì GitHub Pages cho trình duyệt giữ bản cũ tới 10 phút.
+    // Phải gọi bằng r.url: với fetch(r, ...) lúc mở trang, Chrome vẫn lấy bản lưu tạm
     e.respondWith(
-      fetch(r).then(res => {
+      fetch(r.url, { cache: 'no-cache' }).then(res => {
         if (res.ok) { const cp = res.clone(); caches.open(VER).then(c => c.put(r, cp)); }
         return res;
       }).catch(() =>
